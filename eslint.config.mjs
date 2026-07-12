@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored onnxruntime-web WASM loader (copied into /public) and Node-only
+    // helper scripts (not our source), don't lint them.
+    "public/**",
+    "scripts/**",
   ]),
 ]);
 

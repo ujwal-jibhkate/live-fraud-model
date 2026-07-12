@@ -1,26 +1,140 @@
 @import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Dark mode is driven by a `data-theme` attribute on <html> (set by the inline
+ * script in layout.tsx). This lets a manual toggle override the OS preference.
+ * We redefine Tailwind's `dark:` variant to key off that attribute.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens. Every color the UI uses is a semantic token so light/dark and
+ * accessibility stay centralized. Risk colors are chosen to keep good contrast
+ * on both backgrounds; we NEVER rely on color alone (labels + icons back it up).
+ */
+:root,
+[data-theme="light"] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --border: #e2e5ec;
+  --border-strong: #cdd2dd;
+  --text: #14181f;
+  --text-muted: #5b6472;
+  --text-faint: #8a93a3;
+  --accent: #4f46e5; /* indigo */
+  --accent-contrast: #ffffff;
+
+  /* Risk semantics: "raises fraud risk" reads as danger (red/amber);
+     "lowers risk" reads as safe (green). See NOTE in README. */
+  --risk-up: #d92d20; /* raises fraud risk */
+  --risk-up-soft: #fdecea;
+  --risk-down: #067647; /* lowers fraud risk */
+  --risk-down-soft: #e7f4ec;
+
+  /* Decision + outcome accents */
+  --block: #d92d20;
+  --allow: #067647;
+  --tp: #067647; /* true positive  - caught fraud */
+  --tn: #3b82f6; /* true negative  - correct allow */
+  --fp: #d97706; /* false positive - friction cost */
+  --fn: #b42318; /* false negative - fraud loss (the expensive miss) */
+
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 4px 6px -1px rgba(16, 24, 40, 0.08),
+    0 12px 24px -4px rgba(16, 24, 40, 0.12);
 }
 
+[data-theme="dark"] {
+  --bg: #0b0e14;
+  --surface: #131721;
+  --surface-2: #1a2030;
+  --border: #262d3d;
+  --border-strong: #354052;
+  --text: #e8ebf0;
+  --text-muted: #9aa4b5;
+  --text-faint: #6b7688;
+  --accent: #818cf8;
+  --accent-contrast: #0b0e14;
+
+  --risk-up: #ff6b5e;
+  --risk-up-soft: #35191a;
+  --risk-down: #4ade80;
+  --risk-down-soft: #16241d;
+
+  --block: #ff6b5e;
+  --allow: #4ade80;
+  --tp: #4ade80;
+  --tn: #60a5fa;
+  --fp: #fbbf24;
+  --fn: #ff8a7a;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 6px -1px rgba(0, 0, 0, 0.4),
+    0 12px 24px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Expose tokens to Tailwind utilities (bg-surface, text-muted, border-app…). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border-app: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-risk-up: var(--risk-up);
+  --color-risk-down: var(--risk-down);
+  --color-block: var(--block);
+  --color-allow: var(--allow);
+  --color-tp: var(--tp);
+  --color-tn: var(--tn);
+  --color-fp: var(--fp);
+  --color-fn: var(--fn);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, theme-aware scrollbars for the transaction list / horizontal pipeline. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* React Flow surface should blend with our theme rather than its default white. */
+.react-flow {
+  background: transparent;
+}
+.react-flow__attribution {
+  display: none;
+}
+
+/*
+ * Theme-toggle icons are chosen purely by CSS from the current `data-theme`, so
+ * the button's markup is identical on server and client (no hydration mismatch).
+ * Default (light): show the moon (click → dark). Dark: show the sun (click → light).
+ */
+.theme-icon-sun {
+  display: none;
+}
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
 }
