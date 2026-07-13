@@ -3,18 +3,19 @@
 import { formatUSD } from "@/lib/format";
 
 /**
- * "What-if" control for TransactionAmt: the one raw passthrough feature that is
- * safe to edit live (it maps 1:1 to model input index 0). Moving it mutates the
- * vector and re-runs ONNX so the score updates in real time.
+ * "What-if" control for TransactionAmt: the one raw passthrough feature safe to
+ * edit live (it maps 1:1 to model input index 0). Moving it mutates the vector
+ * and re-runs ONNX so the hero score updates in real time.
  *
- * IMPORTANT honesty: we deliberately do NOT let the user edit engineered
- * features (amt_ratio, txn_24h, ...). Those are aggregates the feature pipeline
- * computes from history; editing only their input here would create train/serve
- * skew. Real teams solve this with a shared transform used in both training and
- * serving, which we can't port into the browser for a demo.
+ * This block is styled to clearly read as INTERACTIVE (tinted panel, hard shadow,
+ * inverted "drag to re-score" header, a chunky grab-handle, and an instruction
+ * pointing up at the score), because next to the oversized hero numeral a plain
+ * slider is easy to miss.
  *
- * Placed high in the layout (right under the pipeline, above the detail) so the
- * live score readouts it drives are visible without scrolling.
+ * Honesty: we deliberately do NOT let the user edit engineered features
+ * (amt_ratio, txn_24h, ...). Those are aggregates the feature pipeline computes
+ * from history; editing only their input here would create train/serve skew,
+ * which real teams solve with a shared transform we can't port to the browser.
  */
 export function WhatIfSlider({
   value,
@@ -34,50 +35,59 @@ export function WhatIfSlider({
   onReset: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-border-app bg-surface p-4">
-      {/* Compact single-row control: label · slider · value · reset */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div className="flex items-center gap-2">
-          <h4 className="text-sm font-semibold text-text">What-if: TransactionAmt</h4>
-          <span className="rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-text-faint">
-            live re-score
-          </span>
-        </div>
+    <section className="frame bg-surface-2 shadow-[var(--hard-shadow)]">
+      {/* inverted header = clear "this is a control" signal */}
+      <div className="flex items-center justify-between bg-text px-3 py-2 text-accent-contrast">
+        <span className="overline !text-accent-contrast">
+          Try it · What-if · TransactionAmt
+        </span>
+        <span className="flex items-center gap-1.5 overline !text-accent-contrast">
+          <span className="inline-block h-2 w-2 animate-pulse bg-current" />
+          drag to re-score
+        </span>
+      </div>
 
-        <div className="flex min-w-[220px] flex-1 items-center gap-3">
-          <input
-            type="range"
-            min={min}
-            max={max}
-            step={1}
-            value={value}
-            onChange={(e) => onChange(Number(e.target.value))}
-            className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-border-app accent-[var(--accent)]"
-            aria-label="Transaction amount"
-          />
-          <span className="w-24 text-right font-mono text-sm font-semibold tabular-nums text-text">
-            {formatUSD(value)}
-          </span>
-        </div>
+      {/* explicit instruction, pointing up at the live score */}
+      <p className="border-b border-border-app px-3 py-2 text-[13px] font-medium text-text">
+        ↑ Drag the handle to change the amount and watch the{" "}
+        <span className="font-bold">P(fraud)</span> score above update live.
+      </p>
 
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-3 px-3 py-4">
+        <span className="overline shrink-0">◀ less</span>
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={1}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className={`wf-slider h-3 min-w-[200px] flex-1 cursor-grab border-2 border-border-strong bg-surface ${
+            modified ? "" : "wf-hint"
+          }`}
+          aria-label="Transaction amount"
+        />
+        <span className="overline shrink-0">more ▶</span>
+        <span className="display-num min-w-[7rem] text-right text-3xl text-text">
+          {formatUSD(value)}
+        </span>
         {modified && (
           <button
             onClick={onReset}
-            className="shrink-0 rounded-md border border-border-app px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-surface-2"
+            className="overline shrink-0 border-2 border-border-strong px-2 py-1 text-text transition-colors hover:bg-text hover:text-accent-contrast"
           >
-            Reset to {formatUSD(original)}
+            Reset → {formatUSD(original)}
           </button>
         )}
       </div>
 
-      {/* Honesty note about why only this input is editable. */}
-      <p className="mt-3 border-t border-border-app pt-2 text-[11px] leading-relaxed text-text-faint">
+      <p className="border-t border-border-app px-3 py-2 text-[11px] leading-relaxed text-text-faint">
         Only raw passthrough inputs are editable. Editing an engineered aggregate
-        (e.g. <span className="font-mono">amt_ratio</span>) would require porting the
-        whole feature pipeline to JS: the{" "}
-        <span className="font-medium">train/serve-skew</span> problem real teams solve
-        with a shared transform.
+        (e.g. <span className="font-mono text-text-muted">amt_ratio</span>) would require
+        porting the whole feature pipeline to JS: the{" "}
+        <span className="font-semibold text-text-muted">train/serve-skew</span> problem
+        real teams solve with a shared transform.
       </p>
-    </div>
+    </section>
   );
 }

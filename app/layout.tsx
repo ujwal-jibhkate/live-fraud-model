@@ -20,9 +20,10 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function () {
   try {
+    // Default to light; only honor an explicit saved choice from the toggle.
+    // (We intentionally do NOT follow prefers-color-scheme.)
     var saved = localStorage.getItem('theme');
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }

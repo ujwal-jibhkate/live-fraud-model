@@ -5,9 +5,10 @@ import { OutcomeBadge } from "./OutcomeBadge";
 import { formatPct, formatUSD } from "@/lib/format";
 
 /**
- * Left-hand list of the ~13 demo transactions. Each row shows its outcome badge,
- * amount, a mini score bar and the decision. The most expensive false negative
- * is flagged, because feeling that miss is the whole point of the cost lesson.
+ * The transaction ledger: a dense, framed list of the demo cases. Rows are
+ * separated by hairlines; the selected row inverts (ink block, paper text) in
+ * true brutalist fashion. The costliest false negative is flagged, because
+ * feeling that miss is the whole point of the cost lesson.
  */
 export function TransactionSelector({
   transactions,
@@ -20,14 +21,13 @@ export function TransactionSelector({
   threshold: number;
   onSelect: (id: number) => void;
 }) {
-  // Find the costliest miss to spotlight.
   const worstFnId = transactions
     .filter((t) => t.outcome === "false_negative")
     .sort((a, b) => b.cost_of_decision.dollars - a.cost_of_decision.dollars)[0]?.id;
 
   return (
-    <div className="flex flex-col gap-1.5">
-      {transactions.map((t) => {
+    <div className="frame">
+      {transactions.map((t, i) => {
         const selected = t.id === selectedId;
         const isBlock = t.decision === "BLOCK";
         const isWorstFn = t.id === worstFnId;
@@ -36,56 +36,70 @@ export function TransactionSelector({
             key={t.id}
             onClick={() => onSelect(t.id)}
             aria-pressed={selected}
-            className={`group w-full rounded-lg border p-2.5 text-left transition-colors ${
-              selected
-                ? "border-accent bg-surface-2"
-                : "border-border-app bg-surface hover:border-border-strong hover:bg-surface-2"
-            }`}
+            className={`group block w-full cursor-pointer px-3 py-2.5 text-left transition-colors ${
+              i > 0 ? "border-t-2 border-border-strong" : ""
+            } ${selected ? "bg-text text-accent-contrast" : "hover:bg-surface-2"}`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <OutcomeBadge outcome={t.outcome} />
-                <span className="font-mono text-xs text-text-muted">#{t.id}</span>
+                {/* caret affordance: solid when selected, appears on hover -> "click me" */}
+                <span
+                  aria-hidden
+                  className={`font-mono text-xs leading-none transition-opacity ${
+                    selected ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                  }`}
+                >
+                  ▶
+                </span>
+                {selected ? (
+                  <span className="border border-current px-1 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">
+                    {t.outcome.split("_").map((w) => w[0]).join("").toUpperCase()}
+                  </span>
+                ) : (
+                  <OutcomeBadge outcome={t.outcome} />
+                )}
+                <span className={`font-mono text-xs ${selected ? "" : "text-text-muted"}`}>
+                  #{t.id}
+                </span>
               </div>
-              <span className="font-mono text-xs font-semibold text-text tabular-nums">
-                {formatUSD(t.amount)}
-              </span>
+              <span className="display-num text-sm">{formatUSD(t.amount)}</span>
             </div>
 
-            {/* Mini score bar with threshold marker */}
+            {/* mini meter + score + decision */}
             <div className="mt-2 flex items-center gap-2">
-              <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-border-app">
+              <div
+                className={`relative h-2.5 flex-1 border ${
+                  selected ? "border-current bg-transparent" : "border-border-strong bg-surface-2"
+                }`}
+              >
                 <div
-                  className="h-full rounded-full"
+                  className="absolute inset-y-0 left-0"
                   style={{
                     width: `${Math.max(2, t.score * 100)}%`,
                     background: isBlock ? "var(--block)" : "var(--allow)",
                   }}
                 />
-                {/* threshold tick */}
                 <div
-                  className="absolute top-0 h-full w-px bg-text-faint"
-                  style={{ left: `${threshold * 100}%` }}
+                  className="absolute inset-y-[-2px] w-[2px]"
+                  style={{
+                    left: `${threshold * 100}%`,
+                    background: selected ? "currentColor" : "var(--border-strong)",
+                  }}
                 />
               </div>
-              <span
-                className="w-11 text-right font-mono text-[11px] font-semibold tabular-nums"
-                style={{ color: isBlock ? "var(--block)" : "var(--allow)" }}
-              >
-                {formatPct(t.score)}
-              </span>
+              <span className="display-num w-12 text-right text-xs">{formatPct(t.score)}</span>
             </div>
 
-            <div className="mt-1.5 flex items-center justify-between">
+            <div className="mt-1 flex items-center justify-between">
               <span
-                className="text-[11px] font-semibold uppercase tracking-wide"
-                style={{ color: isBlock ? "var(--block)" : "var(--allow)" }}
+                className="overline"
+                style={{ color: selected ? "currentColor" : isBlock ? "var(--block)" : "var(--allow)" }}
               >
                 {t.decision}
               </span>
               {isWorstFn && (
-                <span className="text-[10px] font-medium text-fn">
-                  ⚠ {formatUSD(t.cost_of_decision.dollars)} fraud missed
+                <span className="overline" style={{ color: selected ? "currentColor" : "var(--fn)" }}>
+                  ▲ {formatUSD(t.cost_of_decision.dollars)} missed
                 </span>
               )}
             </div>

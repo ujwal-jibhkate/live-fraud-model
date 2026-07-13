@@ -3,79 +3,68 @@
 
 /*
  * Dark mode is driven by a `data-theme` attribute on <html> (set by the inline
- * script in layout.tsx). This lets a manual toggle override the OS preference.
- * We redefine Tailwind's `dark:` variant to key off that attribute.
+ * script in layout.tsx). Redefine Tailwind's `dark:` variant to key off it.
  */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Design tokens. Every color the UI uses is a semantic token so light/dark and
- * accessibility stay centralized. Risk colors are chosen to keep good contrast
- * on both backgrounds; we NEVER rely on color alone (labels + icons back it up).
+ * ── DESIGN LANGUAGE: Swiss / brutalist ────────────────────────────────────
+ * Tight palette (paper, ink, one risk-red, one risk-green), THICK structural
+ * rules, sharp corners, hard offset shadows, oversized type as the hero, and a
+ * strict grid. Interactive emphasis = inversion (ink block, paper text) rather
+ * than soft shadows. Risk stays red(=raises)/green(=lowers), never color-only.
  */
 :root,
 [data-theme="light"] {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --surface-2: #f1f3f7;
-  --border: #e2e5ec;
-  --border-strong: #cdd2dd;
-  --text: #14181f;
-  --text-muted: #5b6472;
-  --text-faint: #8a93a3;
-  --accent: #4f46e5; /* indigo */
-  --accent-contrast: #ffffff;
+  --bg: #f4f2ea; /* warm newsprint paper */
+  --surface: #fbfaf5; /* panels sit slightly brighter than the paper */
+  --surface-2: #ebe8dd; /* inset / subtle fill */
+  --border: #d7d2c4; /* hairline grid rule */
+  --border-strong: #111110; /* THICK structural rule = ink */
+  --text: #111110;
+  --text-muted: #55514a;
+  --text-faint: #8b867b;
+  --accent: #111110; /* ink; emphasis is inversion, not a hue */
+  --accent-contrast: #f4f2ea;
 
-  /* Risk semantics: "raises fraud risk" reads as danger (red/amber);
-     "lowers risk" reads as safe (green). See NOTE in README. */
-  --risk-up: #d92d20; /* raises fraud risk */
-  --risk-up-soft: #fdecea;
-  --risk-down: #067647; /* lowers fraud risk */
-  --risk-down-soft: #e7f4ec;
+  --risk-up: #d62410; /* raises fraud risk */
+  --risk-down: #0f7a3d; /* lowers fraud risk */
 
-  /* Decision + outcome accents */
-  --block: #d92d20;
-  --allow: #067647;
-  --tp: #067647; /* true positive  - caught fraud */
-  --tn: #3b82f6; /* true negative  - correct allow */
-  --fp: #d97706; /* false positive - friction cost */
-  --fn: #b42318; /* false negative - fraud loss (the expensive miss) */
+  --block: #d62410;
+  --allow: #0f7a3d;
+  --tp: #0f7a3d; /* caught fraud */
+  --tn: #111110; /* correct allow (ink) */
+  --fp: #b45309; /* friction (amber) */
+  --fn: #d62410; /* fraud loss (red) */
 
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.08);
-  --shadow-lg: 0 4px 6px -1px rgba(16, 24, 40, 0.08),
-    0 12px 24px -4px rgba(16, 24, 40, 0.12);
+  --hard-shadow: 5px 5px 0 var(--border-strong);
 }
 
 [data-theme="dark"] {
-  --bg: #0b0e14;
-  --surface: #131721;
-  --surface-2: #1a2030;
-  --border: #262d3d;
-  --border-strong: #354052;
-  --text: #e8ebf0;
-  --text-muted: #9aa4b5;
-  --text-faint: #6b7688;
-  --accent: #818cf8;
-  --accent-contrast: #0b0e14;
+  --bg: #0c0b0a;
+  --surface: #151412;
+  --surface-2: #201e1a;
+  --border: #2c2925;
+  --border-strong: #f0ede4; /* thick rules go light on dark */
+  --text: #f0ede4;
+  --text-muted: #a49f93;
+  --text-faint: #6f6a5f;
+  --accent: #f0ede4;
+  --accent-contrast: #0c0b0a;
 
-  --risk-up: #ff6b5e;
-  --risk-up-soft: #35191a;
-  --risk-down: #4ade80;
-  --risk-down-soft: #16241d;
+  --risk-up: #ff5540;
+  --risk-down: #33c877;
 
-  --block: #ff6b5e;
-  --allow: #4ade80;
-  --tp: #4ade80;
-  --tn: #60a5fa;
-  --fp: #fbbf24;
-  --fn: #ff8a7a;
+  --block: #ff5540;
+  --allow: #33c877;
+  --tp: #33c877;
+  --tn: #f0ede4;
+  --fp: #f0a52e;
+  --fn: #ff5540;
 
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 4px 6px -1px rgba(0, 0, 0, 0.4),
-    0 12px 24px -4px rgba(0, 0, 0, 0.5);
+  --hard-shadow: 5px 5px 0 var(--border-strong);
 }
 
-/* Expose tokens to Tailwind utilities (bg-surface, text-muted, border-app…). */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -110,24 +99,128 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Thin, theme-aware scrollbars for the transaction list / horizontal pipeline. */
+/*
+ * ── Brutalist helpers ─────────────────────────────────────────────────────
+ * Used across components to keep the strict-grid / thick-rule look consistent.
+ */
+
+/* Overline label: uppercase, tracked-out, monospace. The Swiss caption voice. */
+.overline {
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.66rem;
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+/* A hard-edged framed panel with a thick ink border. */
+.frame {
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+
+/* Oversized display numerals (score, amount, metrics). */
+.display-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+
+/* Diagonal hatch fill for "missing / empty" emphasis. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--border) 0,
+    var(--border) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
 
-/* React Flow surface should blend with our theme rather than its default white. */
+/*
+ * Chunky, obviously-grabbable brutalist handle for the what-if range slider.
+ * A solid ink block with a hard offset shadow reads as "drag me" far better than
+ * the thin native thumb.
+ */
+.wf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.wf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  background: var(--accent);
+  border: 2px solid var(--border-strong);
+  box-shadow: 3px 3px 0 var(--border-strong);
+  cursor: grab;
+}
+.wf-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  box-shadow: 1px 1px 0 var(--border-strong);
+}
+.wf-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 0;
+  background: var(--accent);
+  border: 2px solid var(--border-strong);
+  box-shadow: 3px 3px 0 var(--border-strong);
+  cursor: grab;
+}
+
+/* Gentle nudge so a first-time visitor notices the slider handle is draggable. */
+@keyframes wf-nudge {
+  0%, 92%, 100% { transform: translateX(0); }
+  96% { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wf-hint {
+    animation: wf-nudge 3.2s ease-in-out 3;
+  }
+}
+
+/* ── React Flow: brutalist canvas (grid lines, straight edges) ── */
 .react-flow {
   background: transparent;
 }
 .react-flow__attribution {
   display: none;
 }
+.react-flow__edge-path {
+  stroke-width: 2px;
+}
+.react-flow__handle {
+  border-radius: 0 !important;
+}
+/* Theme-aware, hard-edged zoom controls (default styling is a white box). */
+.react-flow__controls {
+  box-shadow: none;
+  border: 2px solid var(--border-strong);
+}
+.react-flow__controls-button {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.react-flow__controls-button:hover {
+  background: var(--surface-2);
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
 
 /*
- * Theme-toggle icons are chosen purely by CSS from the current `data-theme`, so
- * the button's markup is identical on server and client (no hydration mismatch).
- * Default (light): show the moon (click → dark). Dark: show the sun (click → light).
+ * Theme-toggle icons chosen purely by CSS from `data-theme` (identical markup on
+ * server and client -> no hydration mismatch).
  */
 .theme-icon-sun {
   display: none;
