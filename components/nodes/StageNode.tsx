@@ -25,7 +25,7 @@ export function StageNode({ data }: NodeProps<StageNodeType>) {
   const num = String(data.index).padStart(2, "0");
   return (
     <div
-      className={`flex w-[264px] flex-col border-2 border-border-strong ${
+      className={`flex w-[280px] flex-col border-2 border-border-strong ${
         data.live ? "bg-text text-accent-contrast shadow-[var(--hard-shadow)]" : "bg-surface text-text"
       }`}
     >
@@ -40,7 +40,7 @@ export function StageNode({ data }: NodeProps<StageNodeType>) {
         <div className="flex flex-1 items-center justify-between px-2.5">
           <span className="text-sm font-bold uppercase tracking-tight leading-tight">{data.title}</span>
           {data.live && (
-            <span className="ml-2 flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-wider">
+            <span className="ml-2 flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider">
               <span className="inline-block h-1.5 w-1.5 animate-pulse bg-current" />
               live
             </span>
@@ -52,18 +52,14 @@ export function StageNode({ data }: NodeProps<StageNodeType>) {
       <div className="px-3 py-2.5 text-sm">{data.content}</div>
 
       {/* teaching caption */}
-      <div
-        className={`mt-auto grid gap-1.5 border-t-2 border-current px-3 py-2.5 text-[11px] leading-snug ${
-          data.live ? "" : ""
-        }`}
-      >
+      <div className="mt-auto grid gap-2 border-t-2 border-current px-3 py-2.5 text-xs leading-snug">
         <div>
-          <span className="font-mono text-[9px] font-bold uppercase tracking-wider">Prod / </span>
-          <span className={data.live ? "opacity-90" : "text-text-muted"}>{data.prod}</span>
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider">Prod / </span>
+          <span className={data.live ? "opacity-95" : "text-text-muted"}>{data.prod}</span>
         </div>
         <div>
-          <span className="font-mono text-[9px] font-bold uppercase tracking-wider">Demo / </span>
-          <span className={data.live ? "opacity-90" : "text-text-muted"}>{data.demo}</span>
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider">Demo / </span>
+          <span className={data.live ? "opacity-95" : "text-text-muted"}>{data.demo}</span>
         </div>
       </div>
     </div>

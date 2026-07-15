@@ -52,13 +52,13 @@ export function TransactionSelector({
                   ▶
                 </span>
                 {selected ? (
-                  <span className="border border-current px-1 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">
+                  <span className="border border-current px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider">
                     {t.outcome.split("_").map((w) => w[0]).join("").toUpperCase()}
                   </span>
                 ) : (
                   <OutcomeBadge outcome={t.outcome} />
                 )}
-                <span className={`font-mono text-xs ${selected ? "" : "text-text-muted"}`}>
+                <span className={`font-mono text-sm font-semibold ${selected ? "" : "text-text-muted"}`}>
                   #{t.id}
                 </span>
               </div>

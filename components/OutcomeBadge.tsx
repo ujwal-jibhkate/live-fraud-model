@@ -14,7 +14,7 @@ export function OutcomeBadge({
     <span
       title={`${meta.label}: ${meta.blurb}`}
       className={`inline-flex items-center font-mono font-bold uppercase tracking-wider ${
-        size === "sm" ? "border px-1 py-0.5 text-[10px]" : "border-2 px-2 py-0.5 text-xs"
+        size === "sm" ? "border px-1.5 py-0.5 text-[11px]" : "border-2 px-2 py-0.5 text-sm"
       }`}
       style={{ color: meta.colorVar, borderColor: meta.colorVar }}
     >

@@ -29,7 +29,7 @@ export function ShapBars({ factors }: { factors: TopFactor[] }) {
               <div className="truncate font-mono text-xs font-bold text-text" title={f.feature}>
                 {f.feature}
               </div>
-              <div className="truncate font-mono text-[10px] text-text-faint" title={String(f.value)}>
+              <div className="truncate font-mono text-[11px] text-text-muted" title={String(f.value)}>
                 {formatValue(f.value)}
               </div>
             </div>

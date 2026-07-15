@@ -19,7 +19,7 @@ function Panel({
   return (
     <section className={`frame ${className}`}>
       <div className="flex items-baseline justify-between border-b-2 border-border-strong px-3 py-2">
-        <h3 className="overline text-text">{title}</h3>
+        <h3 className="heading-label text-[0.95rem]">{title}</h3>
         {hint && <span className="overline">{hint}</span>}
       </div>
       <div className="p-3">{children}</div>

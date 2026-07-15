@@ -104,14 +104,31 @@ body {
  * Used across components to keep the strict-grid / thick-rule look consistent.
  */
 
-/* Overline label: uppercase, tracked-out, monospace. The Swiss caption voice. */
+/* Overline label: uppercase, tracked-out, monospace. The Swiss caption voice.
+ * Sized and weighted for readability, with muted (not faint) contrast; the wide
+ * tracking is eased so small uppercase mono stays legible. */
 .overline {
   font-family: var(--font-mono), monospace;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.66rem;
-  line-height: 1;
-  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Heading label: the bolder, larger tier for section/panel titles and primary
+ * calls-to-action ("Pick a transaction", "The pipeline", "Try it..."). These are
+ * navigational anchors, not fine-print captions, so they get full-contrast ink
+ * and a real heading size instead of sharing the small caption tier. */
+.heading-label {
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--text);
 }
 
 /* A hard-edged framed panel with a thick ink border. */

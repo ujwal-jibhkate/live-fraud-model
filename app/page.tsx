@@ -105,11 +105,11 @@ export default function Page() {
           {/* Ledger */}
           <aside className="border-b-2 border-border-strong p-3 lg:border-b-0 lg:border-r-2">
             <div className="lg:sticky lg:top-3">
-              <div className="mb-1 flex items-baseline justify-between">
-                <h2 className="overline text-text">Pick a transaction ▼</h2>
+              <div className="mb-1.5 flex items-baseline justify-between">
+                <h2 className="heading-label">Pick a transaction ▼</h2>
                 <span className="overline">{data.transactions.length} cases</span>
               </div>
-              <p className="mb-2 text-[11px] leading-relaxed text-text-muted">
+              <p className="mb-3 text-sm leading-relaxed text-text-muted">
                 Click any row to run it through the pipeline. Hard cases on purpose: false
                 positives, and the costly false negatives. Scroll for all {data.transactions.length}.
               </p>
@@ -149,7 +149,7 @@ export default function Page() {
 
             <section>
               <div className="mb-2 flex items-baseline justify-between">
-                <h2 className="overline text-text">The pipeline · 01 → 07</h2>
+                <h2 className="heading-label">The pipeline · 01 → 07</h2>
                 <span className="overline">scroll / drag to pan</span>
               </div>
               <ReactFlowProvider>
@@ -165,7 +165,7 @@ export default function Page() {
             </section>
 
             <section>
-              <h2 className="overline mb-2 text-text">Transaction #{txn.id} · detail</h2>
+              <h2 className="heading-label mb-2">Transaction #{txn.id} · detail</h2>
               <DetailView txn={txn} />
             </section>
           </main>
@@ -239,7 +239,7 @@ function Metric({
         strong ? "bg-text text-accent-contrast" : ""
       }`}
     >
-      <div className={`overline mb-1.5 ${strong ? "!text-accent-contrast opacity-70" : ""}`}>
+      <div className={`overline mb-1.5 ${strong ? "!text-accent-contrast opacity-90" : ""}`}>
         {label}
       </div>
       <div className="display-num text-lg uppercase">{value}</div>
@@ -249,7 +249,7 @@ function Metric({
 
 function Footer({ prAuc }: { prAuc?: number }) {
   return (
-    <footer className="border-t-2 border-border-strong px-4 py-5 text-[11px] leading-relaxed text-text-faint sm:px-6">
+    <footer className="border-t-2 border-border-strong px-4 py-5 text-xs leading-relaxed text-text-muted sm:px-6">
       <p className="max-w-4xl">
         The model runs live via onnxruntime-web (WASM). Everything else (SHAP attributions and LLM
         rationales) is pre-computed offline and shipped as a static JSON file; no runtime API calls,

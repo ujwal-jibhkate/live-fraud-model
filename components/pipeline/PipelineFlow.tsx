@@ -17,15 +17,15 @@ import { formatPct, formatUSD, formatValue, formatDuration } from "@/lib/format"
 
 const nodeTypes = { stage: StageNode };
 
-const NODE_W = 264;
-const GAP = 64;
+const NODE_W = 280;
+const GAP = 56;
 
 /** Compact key/value row used inside stage nodes (monospace, hairline-divided). */
 function KV({ k, v }: { k: string; v: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-2 border-t border-current/20 py-1 first:border-t-0">
-      <span className="font-mono text-[11px] uppercase tracking-wide opacity-60">{k}</span>
-      <span className="font-mono text-[12px] font-bold tabular-nums">{v}</span>
+    <div className="flex items-center justify-between gap-2 border-t border-current/20 py-1.5 first:border-t-0">
+      <span className="font-mono text-xs uppercase tracking-wide opacity-80">{k}</span>
+      <span className="font-mono text-[13px] font-bold tabular-nums">{v}</span>
     </div>
   );
 }
@@ -79,7 +79,7 @@ export function PipelineFlow({
       <div key="c3">
         <div className="mb-1.5 flex items-baseline gap-1.5">
           <span className="display-num text-3xl">{miss.missing}</span>
-          <span className="font-mono text-[11px] opacity-60">/ {miss.total} missing</span>
+          <span className="font-mono text-xs opacity-80">/ {miss.total} missing</span>
         </div>
         <div className="mb-2 h-2.5 w-full border border-current">
           <div className="h-full bg-current" style={{ width: `${miss.pct * 100}%` }} />
@@ -93,14 +93,14 @@ export function PipelineFlow({
         <div className="display-num text-4xl" style={{ color: isBlock ? "var(--risk-up)" : "var(--risk-down)" }}>
           {formatPct(liveScore)}
         </div>
-        <div className="mt-1 font-mono text-[11px] uppercase tracking-wide opacity-80">
+        <div className="mt-1 font-mono text-xs font-semibold uppercase tracking-wide opacity-95">
           {status === "scoring" || status === "loading-model"
             ? "running…"
             : latencyMs != null
               ? `${latencyMs.toFixed(1)} ms`
               : "warming up…"}
         </div>
-        <div className="mt-0.5 font-mono text-[10px] opacity-50">onnxruntime-web · 438→2</div>
+        <div className="mt-0.5 font-mono text-[11px] opacity-70">onnxruntime-web · 438→2</div>
       </div>,
 
       // 5. Threshold & Cost Decision
@@ -142,15 +142,15 @@ export function PipelineFlow({
             }
           />
         ))}
-        <div className="mt-1 font-mono text-[10px] opacity-50">top 3 of {txn.top_factors.length} →</div>
+        <div className="mt-1 font-mono text-[11px] opacity-70">top 3 of {txn.top_factors.length} →</div>
       </div>,
 
       // 7. LLM Explanation
       <div key="c7">
         {txn.llm_explanation ? (
-          <p className="line-clamp-6 text-[11px] leading-snug opacity-80">{txn.llm_explanation}</p>
+          <p className="line-clamp-6 text-xs leading-snug opacity-95">{txn.llm_explanation}</p>
         ) : (
-          <p className="text-[11px] opacity-50">No explanation for this transaction.</p>
+          <p className="text-xs opacity-70">No explanation for this transaction.</p>
         )}
       </div>,
     ];
@@ -230,7 +230,7 @@ export function PipelineFlow({
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
-        defaultViewport={{ x: 24, y: 26, zoom: 0.82 }}
+        defaultViewport={{ x: 24, y: 26, zoom: 0.95 }}
         minZoom={0.3}
         maxZoom={1.5}
         proOptions={{ hideAttribution: true }}

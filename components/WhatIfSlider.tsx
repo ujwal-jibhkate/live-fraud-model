@@ -37,8 +37,8 @@ export function WhatIfSlider({
   return (
     <section className="frame bg-surface-2 shadow-[var(--hard-shadow)]">
       {/* inverted header = clear "this is a control" signal */}
-      <div className="flex items-center justify-between bg-text px-3 py-2 text-accent-contrast">
-        <span className="overline !text-accent-contrast">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-text px-3 py-2.5 text-accent-contrast">
+        <span className="heading-label !text-accent-contrast text-[0.95rem]">
           Try it · What-if · TransactionAmt
         </span>
         <span className="flex items-center gap-1.5 overline !text-accent-contrast">
@@ -48,7 +48,7 @@ export function WhatIfSlider({
       </div>
 
       {/* explicit instruction, pointing up at the live score */}
-      <p className="border-b border-border-app px-3 py-2 text-[13px] font-medium text-text">
+      <p className="border-b border-border-app px-3 py-2.5 text-sm font-semibold text-text">
         ↑ Drag the handle to change the amount and watch the{" "}
         <span className="font-bold">P(fraud)</span> score above update live.
       </p>
@@ -81,11 +81,11 @@ export function WhatIfSlider({
         )}
       </div>
 
-      <p className="border-t border-border-app px-3 py-2 text-[11px] leading-relaxed text-text-faint">
+      <p className="border-t border-border-app px-3 py-2.5 text-xs leading-relaxed text-text-muted">
         Only raw passthrough inputs are editable. Editing an engineered aggregate
-        (e.g. <span className="font-mono text-text-muted">amt_ratio</span>) would require
+        (e.g. <span className="font-mono font-semibold text-text">amt_ratio</span>) would require
         porting the whole feature pipeline to JS: the{" "}
-        <span className="font-semibold text-text-muted">train/serve-skew</span> problem
+        <span className="font-semibold text-text">train/serve-skew</span> problem
         real teams solve with a shared transform.
       </p>
     </section>
