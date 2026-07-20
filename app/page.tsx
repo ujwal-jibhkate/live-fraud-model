@@ -259,6 +259,41 @@ function Footer({ prAuc }: { prAuc?: number }) {
         )}{" "}
         Data: IEEE-CIS (Vesta) temporal holdout. Portfolio / educational demo.
       </p>
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-border-app pt-4 overline">
+        <span>© 2026 Ujwal Jibhkate</span>
+        <span aria-hidden className="text-border-strong">·</span>
+        <a href="mailto:ujwaljibhkate@gmail.com" className="transition-colors hover:text-text hover:underline">
+          Email
+        </a>
+        <span aria-hidden className="text-border-strong">·</span>
+        <a
+          href="https://www.linkedin.com/in/ujwal-jibhkate"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-text hover:underline"
+        >
+          LinkedIn
+        </a>
+        <span aria-hidden className="text-border-strong">·</span>
+        <a
+          href="https://github.com/ujwal-jibhkate"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-text hover:underline"
+        >
+          GitHub
+        </a>
+        <span aria-hidden className="text-border-strong">·</span>
+        <a
+          href="https://ujwal-jibhkate.github.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-text hover:underline"
+        >
+          Colophon
+        </a>
+      </div>
     </footer>
   );
 }
